@@ -1,0 +1,43 @@
+{
+  "name": "bug-lang-tools",
+  "publisher": "komiljonov",
+  "displayName": "Bug-lang",
+  "description": "Syntax highlighting and syntax error checking for bug-lang (.bug) files",
+  "version": "0.1.0",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/komiljonov/bug-lang-tools.git",
+    "directory": "vscode"
+  },
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Programming Languages", "Linters"],
+  "keywords": ["bug-lang", "buglang", "bug"],
+  "main": "./src/extension.js",
+  "activationEvents": ["onLanguage:buglang"],
+  "capabilities": {
+    "untrustedWorkspaces": { "supported": true },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "buglang",
+        "aliases": ["Bug-lang", "buglang"],
+        "extensions": [".bug"],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "buglang",
+        "scopeName": "source.buglang",
+        "path": "./syntaxes/buglang.tmLanguage.json"
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node --test",
+    "package": "npx --yes @vscode/vsce package"
+  }
+}

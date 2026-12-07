@@ -1,0 +1,69 @@
+{
+  "name": "Bug-lang",
+  "scopeName": "source.buglang",
+  "patterns": [
+    { "name": "comment.line.double-slash.buglang", "match": "//.*$" },
+    {
+      "name": "string.quoted.double.buglang",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.buglang",
+          "match": "\\\\([abfnrtv\\\\\"]|x[0-9A-Fa-f]{2}|u[0-9A-Fa-f]{4}|U[0-9A-Fa-f]{8}|[0-3][0-7]{2})"
+        },
+        { "name": "invalid.illegal.escape.buglang", "match": "\\\\." }
+      ]
+    },
+    {
+      "match": "\\b(class)\\s+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": { "name": "storage.type.class.buglang" },
+        "2": { "name": "entity.name.type.class.buglang" }
+      }
+    },
+    {
+      "match": "\\b(func)\\s+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": { "name": "storage.type.function.buglang" },
+        "2": { "name": "entity.name.function.buglang" }
+      }
+    },
+    {
+      "match": "\\b(new)\\s+((?:[A-Za-z_]\\w*\\s*\\.\\s*)*)([A-Za-z_]\\w*)",
+      "captures": {
+        "1": { "name": "keyword.operator.new.buglang" },
+        "2": { "name": "variable.other.buglang" },
+        "3": { "name": "entity.name.type.class.buglang" }
+      }
+    },
+    {
+      "match": "(\\.)\\s*([A-Za-z_]\\w*)(?=\\s*\\()",
+      "captures": {
+        "1": { "name": "punctuation.accessor.buglang" },
+        "2": { "name": "entity.name.function.member.buglang" }
+      }
+    },
+    {
+      "match": "(\\.)\\s*([A-Za-z_]\\w*)",
+      "captures": {
+        "1": { "name": "punctuation.accessor.buglang" },
+        "2": { "name": "variable.other.property.buglang" }
+      }
+    },
+    { "name": "storage.type.function.buglang", "match": "\\bfunc\\b" },
+    { "name": "storage.type.buglang", "match": "\\b(var|class)\\b" },
+    { "name": "keyword.control.buglang", "match": "\\b(if|elseif|else|for|break|continue|return|try|catch|import|as)\\b" },
+    { "name": "keyword.operator.new.buglang", "match": "\\bnew\\b" },
+    { "name": "constant.language.buglang", "match": "\\b(true|false|null)\\b" },
+    { "name": "variable.language.buglang", "match": "\\b(this|super|_GET|_POST|_REQUEST|_GLOBALS)\\b" },
+    {
+      "name": "support.function.builtin.buglang",
+      "match": "\\b(print|println|console|consoleln|input|header|status|redirect|cookie|len|str|int|float|bool|type|format|assert|throw)\\b(?=\\s*\\()"
+    },
+    { "name": "entity.name.function.call.buglang", "match": "\\b[A-Za-z_]\\w*(?=\\s*\\()" },
+    { "name": "constant.numeric.buglang", "match": "\\b[0-9]+(\\.[0-9]*)?" },
+    { "name": "variable.other.buglang", "match": "\\b[A-Za-z_]\\w*\\b" },
+    { "name": "keyword.operator.buglang", "match": "==|!=|<=|>=|&&|\\|\\||[-+*/%=<>!]" }
+  ]
+}
